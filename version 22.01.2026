@@ -1,0 +1,167 @@
+//Mitarbeiter.h
+// Created by Maximilian Timonin on 22.01.26.
+//
+
+#ifndef MITARBEITERAZUBI_MITARBEITER_H
+#define MITARBEITERAZUBI_MITARBEITER_H
+#include <string>
+// Privat: Es lässt sich nur innerhalb der Klasse selbst darauf zugreifen
+// Protected: Es ist möglich von abgeleiteten Klassen darauf zu zu greifen, ist aber trotzdem außerhalb geschützt
+using namespace std;
+
+class Mitarbeiter {
+protected:
+    string name;
+    int personalnummer;
+
+public:
+    //Konstruktor
+    Mitarbeiter(string name, int personalnummer);
+    Mitarbeiter();
+    string getName();
+    int getPersonalnummer();
+};
+#endif //MITARBEITERAZUBI_MITARBEITER_H
+--------------------------------
+//Azubi.h
+// Created by Maximilian Timonin on 22.01.26.
+//
+
+#ifndef MITARBEITERAZUBI_AZUBI_H
+#define MITARBEITERAZUBI_AZUBI_H
+#include "Mitarbeiter.h"
+
+class Azubi : public Mitarbeiter {
+private:
+    int ausbildungsjahr;
+    string beruf;
+
+public:
+    Azubi(string name, int personalnummer, int ausbildungsjahr, string beruf);
+    Azubi();
+    int getAusbildungsjahr();
+    string getBeruf();
+};
+#endif //MITARBEITERAZUBI_AZUBI_H
+---------------------------
+//Ausbilder.h
+// Created by Maximilian Timonin on 22.01.26.
+//
+
+#ifndef MITARBEITERAZUBI_AUSBILDER_H
+#define MITARBEITERAZUBI_AUSBILDER_H
+#include "Mitarbeiter.h"
+class Ausbilder : public Mitarbeiter {
+private:
+    string abteilung;
+    int anzahlAzubis;
+
+public:
+    Ausbilder(string name, int personalnummer, string abteilung, int anzahlAzubis);
+    Ausbilder();
+
+    string getAbteilung();
+    int getAnzahlAzubis();
+
+};
+#endif //MITARBEITERAZUBI_AUSBILDER_H
+------------------------------
+//Mitarbeiter.cpp
+// Created by Maximilian Timonin on 22.01.26.
+//
+#include "../include/Mitarbeiter.h"
+#include "../include/Ausbilder.h"
+#include "../include/Azubi.h"
+#include <iostream>
+
+Mitarbeiter::Mitarbeiter(string name, int personalnummer) {
+    this->name = name;
+    this->personalnummer = personalnummer;
+}
+string Mitarbeiter::getName() {
+    return this->name;
+}
+int Mitarbeiter::getPersonalnummer() {
+    return this->personalnummer;
+}
+Azubi::Azubi(string name, int personalnummer, int ausbildungsjahr, string beruf)
+    : Mitarbeiter(name, personalnummer), ausbildungsjahr(ausbildungsjahr),
+    beruf(beruf) {
+
+
+}
+Ausbilder::Ausbilder(string name, int personalnummer, string abteilung, int anzahlAzubis)
+    : Mitarbeiter(name, personalnummer), abteilung(abteilung), anzahlAzubis(anzahlAzubis) {
+
+}
+int Azubi::getAusbildungsjahr() {
+    return this->ausbildungsjahr;
+}
+
+string Azubi::getBeruf() {
+    return this->beruf;
+}
+
+string Ausbilder::getAbteilung() {
+    return this->abteilung;
+}
+
+int Ausbilder::getAnzahlAzubis() {
+    return this->anzahlAzubis;
+}
+--------------------------------------
+//main.coo
+#include <iostream>
+#include "include/Mitarbeiter.h"
+#include "include/Ausbilder.h"
+#include "include/Azubi.h"
+
+int main() {
+    Mitarbeiter m("Peter", 111);
+    cout << "-----------------------" << endl;
+    cout << "Standart Mitarbeiter: " << endl;
+    cout << "-----------------------" << endl;
+    cout << "Name: "<< m.getName() << endl;
+    cout <<"Personalnummer: " << m.getPersonalnummer() << endl << endl;
+
+
+    Azubi a("Max", 202624, 0, "Anwendungsentwickler");
+
+    cout << "-----------------------" << endl;
+    cout << "Azubi: " << endl;
+    cout << "-----------------------" << endl;
+    cout << "Name: "<< a.getName() << endl;
+    cout <<"Personalnummer: " << a.getPersonalnummer() << endl;
+    cout << "Beruf: "<< a.getBeruf() << endl;
+    if (a.getAusbildungsjahr() < 1) {
+        cout << "Ausbildungsjahr: "<<"HIER IST EIN FEHLER AUFGETRETEN!" << endl;
+    }else {
+        cout << "Ausbildungsjahr: "<< a.getAusbildungsjahr() << endl << endl;
+    }
+
+
+    Ausbilder ausbilder("Sebastian", 20, "ITN", -1);
+    cout << "-----------------------" << endl;
+    cout << "Ausbilder: " << endl;
+    cout << "-----------------------" << endl;
+    cout << "Name: "<< ausbilder.getName() << endl;
+    cout <<"Personalnummer: " << ausbilder.getPersonalnummer() << endl;
+    cout << "Abteilung: " << ausbilder.getAbteilung() << endl;
+    if (ausbilder.getAnzahlAzubis() < 0) {
+        cout << "Anzahl Azubis: " << "HIER IST EIN FEHLER AUFGETRETEN!" << endl;
+    }else {
+        cout << "Anzahl Azubis: " << ausbilder.getAnzahlAzubis() << endl << endl;
+    }
+
+
+
+}
+
+
+
+
+
+
+
+
+
